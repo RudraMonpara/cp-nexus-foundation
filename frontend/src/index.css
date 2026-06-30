@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  /* Surfaces */
+  --color-bg: #0b0e14;
+  --color-surface: #131826;
+  --color-surface-raised: #1c2333;
+  --color-border: #262e42;
+
+  /* Text */
+  --color-text-primary: #e6edf3;
+  --color-text-secondary: #7c8b9d;
+  --color-text-muted: #4b5567;
+
+  /* Signal colors (verdict-inspired) */
+  --color-accent: #39d98a;
+  --color-accent-dim: #1f7a4f;
+  --color-danger: #f85149;
+  --color-warning: #d4a72c;
+
+  /* Codeforces-style rating tiers, used for rating numbers / handles */
+  --color-rating-newbie: #808080;
+  --color-rating-pupil: #77ff77;
+  --color-rating-specialist: #03a89e;
+  --color-rating-expert: #2389d6;
+  --color-rating-candidate-master: #a229e6;
+  --color-rating-master: #e6a229;
+  --color-rating-grandmaster: #e63629;
+  --color-rating-legendary: #ad1d1d;
+
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+
+  --radius-card: 0.75rem;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: var(--color-accent-dim);
+  color: var(--color-text-primary);
+}
