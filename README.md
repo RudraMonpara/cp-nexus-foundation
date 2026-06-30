@@ -6,14 +6,14 @@ A centralized dashboard for tracking competitive programming progress across Cod
 
 ## Current status
 
-This repo currently implements the foundation slice of the project:
+This repo currently implements the foundation slice plus the first two platform integrations:
 
 - Auth (register / login / JWT-protected routes — access tokens only, no refresh tokens yet)
 - Database schema for all six core models (`User`, `PlatformHandle`, `CachedStat`, `RatingHistory`, `RecentSubmission`, `Contest`)
-- The adapter pattern, with **Codeforces fully implemented end-to-end** (link a handle → verify it exists → sync stats → cache → serve)
-- A working dashboard UI: register/login, link a Codeforces handle, see synced rating/solved-count, manual sync button
+- The adapter pattern, with **Codeforces** and **LeetCode fully implemented end-to-end** (link a handle → verify it exists → sync stats → cache → serve)
+- A working dashboard UI: register/login, link a Codeforces or LeetCode handle, see synced rating/solved-count, manual sync button
 
-LeetCode, CodeChef, and GeeksforGeeks adapters are not implemented yet — `app/adapters/adapter_factory.py` has commented-out registry entries showing where they'll plug in. Contests, analytics, heatmaps, goals, achievements, notifications, background scheduling (APScheduler), and Docker/CI are intentionally out of scope for this slice and will be layered on in later phases.
+CodeChef and GeeksforGeeks adapters are not implemented yet — `app/adapters/adapter_factory.py` has commented-out registry entries showing where they'll plug in. Contests, analytics, heatmaps, goals, achievements, notifications, background scheduling (APScheduler), and Docker/CI are intentionally out of scope for this slice and will be layered on in later phases.
 
 ## Architecture
 
@@ -46,6 +46,8 @@ Every platform adapter implements `BasePlatformAdapter` and returns the same nor
 ```
 
 The frontend and the service layer never know which platform they're talking to — adding a new platform later means writing one new adapter and registering it in `adapter_factory.py`. Nothing else changes.
+
+Codeforces uses its official public REST API. LeetCode has no official public API, so its adapter uses the same unofficial GraphQL endpoint (`leetcode.com/graphql`) that leetcode.com's own frontend calls — the community-standard approach, requiring no auth for public profile data. Both adapters normalize fundamentally different rating semantics (Codeforces gives explicit before/after rating per contest; LeetCode only reports the post-contest rating, so `rating_before` is derived from the previous attended contest) into the same shape.
 
 ### Caching strategy
 
@@ -123,4 +125,4 @@ frontend/
 
 ## What's next
 
-The agreed build order continues with: LeetCode adapter (GraphQL) → CodeChef adapter (scraping) → GeeksforGeeks adapter (scraping), each plugged into the existing `adapter_factory.py` registry with zero changes to routes, services, or frontend components. After that: contest aggregation via Clist.by, rating-history charts, the activity feed, APScheduler-driven background sync, and eventually Docker/CI for deployment.
+The agreed build order continues with: CodeChef adapter (scraping) → GeeksforGeeks adapter (scraping), each plugged into the existing `adapter_factory.py` registry with zero changes to routes, services, or frontend components. After that: contest aggregation via Clist.by, rating-history charts, the activity feed, APScheduler-driven background sync, and eventually Docker/CI for deployment.

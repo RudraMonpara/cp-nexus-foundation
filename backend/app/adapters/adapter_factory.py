@@ -6,11 +6,12 @@ routes, or the frontend.
 """
 from app.adapters.base_adapter import BasePlatformAdapter
 from app.adapters.codeforces_adapter import CodeforcesAdapter
+from app.adapters.leetcode_adapter import LeetCodeAdapter
 from app.constants import Platform
 
 _ADAPTER_REGISTRY = {
     Platform.CODEFORCES: CodeforcesAdapter,
-    # Platform.LEETCODE: LeetCodeAdapter,        # added in Phase 2 continuation
+    Platform.LEETCODE: LeetCodeAdapter,
     # Platform.CODECHEF: CodeChefAdapter,        # added in Phase 2 continuation
     # Platform.GEEKSFORGEEKS: GfgAdapter,        # added in Phase 2 continuation
 }

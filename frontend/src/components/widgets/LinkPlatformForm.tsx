@@ -7,7 +7,7 @@ import type { Platform } from "@/types/api";
 
 const SUPPORTED_PLATFORMS: { value: Platform; label: string; available: boolean }[] = [
   { value: "codeforces", label: "Codeforces", available: true },
-  { value: "leetcode", label: "LeetCode", available: false },
+  { value: "leetcode", label: "LeetCode", available: true },
   { value: "codechef", label: "CodeChef", available: false },
   { value: "geeksforgeeks", label: "GeeksforGeeks", available: false },
 ];
